@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshit Wadhwa — Portfolio</title>
+  <meta name="description" content="Portfolio of Harshit Wadhwa — AI & Web Developer | Future Cyber Security Engineer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#ffffff;--primary:#0b63d4;--muted:#6b7280;--card:#f8fbff;--glass:rgba(255,255,255,0.6)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,-apple-system,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,#eaf2ff,#ffffff,#f7fbff); color:#0f1724;overflow-x:hidden}
+    a{color:var(--primary); text-decoration:none}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;max-width:1100px;margin:0 auto}
+    .logo{font-weight:700;color:var(--primary);font-size:1.1rem}
+    nav{display:flex;gap:14px}
+    nav a{padding:8px 12px;border-radius:8px;font-weight:600;color:#0b2748}
+    .cta{background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px}
+    .container{max-width:1100px;margin:0 auto;padding:40px 28px}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+    .hero h1{font-size:2rem;margin:0 0 10px;opacity:0;transform:translateY(10px);animation:fadeUp 800ms ease forwards 200ms}
+    .lead{color:var(--muted);line-height:1.5;opacity:0;transform:translateY(10px);animation:fadeUp 800ms ease forwards 400ms}
+    .profile-card{background:var(--card);padding:18px;border-radius:14px;box-shadow:0 6px 18px rgba(11,99,212,0.06);transition:transform 300ms ease,box-shadow 300ms ease}
+    .profile-card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(11,99,212,0.12)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid rgba(11,99,212,0.12);font-weight:700;cursor:pointer;transition:transform 180ms ease,box-shadow 180ms ease}
+    .btn:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(11,99,212,0.08)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+    .section{margin-top:56px}
+    .section h2{display:flex;align-items:center;gap:12px;font-size:1.1rem;margin:0 0 14px}
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(2,6,23,0.04);border:1px solid rgba(12,23,52,0.03);opacity:0;transform:translateY(14px);transition:transform 600ms cubic-bezier(.2,.9,.2,1),opacity 600ms ease}
+    .card.reveal{opacity:1;transform:translateY(0)}
+    .badge{display:inline-block;padding:6px 8px;border-radius:8px;background:#eef6ff;color:var(--primary);font-weight:700;font-size:0.8rem}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:linear-gradient(180deg,#eef6ff,#f7fbff);padding:8px 10px;border-radius:999px;font-weight:600}
+    .cert-list{display:flex;flex-direction:column;gap:10px}
+    footer{padding:30px 28px;margin-top:40px;border-top:1px solid #eef3fb;color:var(--muted)}
+
+    /* subtle floating animation for the hero aside */
+    .aside-card{animation:float 6s ease-in-out infinite;}
+
+    /* typing effect */
+    .typing{font-weight:700;color:var(--primary);display:inline-block;border-right:2px solid rgba(11,99,212,0.9);white-space:nowrap;overflow:hidden}
+
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* reveal on scroll small screens */
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.profile-card{margin-top:18px}.grid-2{grid-template-columns:1fr}.nav-toggle{display:block}}
+    @media (max-width:520px){header{padding:14px}nav{display:none}.mobile-nav{display:flex;gap:8px}}
+    /* modal */
+    .modal{position:fixed;inset:0;background:rgba(5,10,20,0.5);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal .modal-card{width:100%;max-width:720px;background:#fff;padding:18px;border-radius:12px}
+    .close{float:right;background:#f2f6fb;border-radius:8px;padding:6px 8px;border:none}
+
+    /* small improvements */
+    .tagline{display:block;margin-top:8px;color:var(--muted)}
+    .fade-in{opacity:0;transform:translateY(12px);transition:opacity 600ms ease,transform 600ms ease}
+    .fade-in.show{opacity:1;transform:translateY(0)}
+    /* EXTRA ATTRACTIVE UI IMPROVEMENTS */
+    .card{
+      background:#ffffff;
+      border-radius:16px;
+      padding:20px;
+      border:1px solid #e8eef7;
+      box-shadow:0 10px 28px rgba(0,0,0,0.06);
+      transition:all .35s ease;
+    }
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 16px 36px rgba(0,0,0,0.12);
+      border-color:#d3e4ff;
+    }
+    .skill{
+      background:linear-gradient(135deg,#ddecff,#eff6ff);
+      border:1px solid #cbdffe;
+      transition:all .3s;
+    }
+    .skill:hover{
+      transform:translateY(-3px);
+      background:linear-gradient(135deg,#c8dbff,#e9f2ff);
+      box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    }
+    .btn{
+      background:linear-gradient(135deg,#eaf2ff,#ffffff);
+      border:1px solid #c7ddff;
+    }
+    .btn:hover{
+      background:linear-gradient(135deg,#d7e7ff,#ffffff);
+    }
+    header{
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,0.65);
+      border-bottom:1px solid #e6eef6;
+    }
+    nav a:hover{
+      background:#eaf2ff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Harshit Wadhwa</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact" class="cta">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Hi, I’m <span class="typing" id="typing"></span> — <span style="color:var(--primary);font-weight:700">Frontend Web Developer</span></h1>
+        <p class="lead">I am a Frontend Web Developer passionate about creating responsive, visually appealing, and user‑friendly websites using modern web technologies.</p>
+
+        <div class="grid-2" style="justify-items:center;text-align:center;">
+          <div class="card profile-card fade-in" style="margin:auto" id="profileCard">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#e8f2ff,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--primary)">HW</div>
+              <div>
+                <div style="font-weight:800">Harshit Wadhwa</div>
+                <div style="color:var(--muted);font-size:0.95rem;margin-top:6px">Computer Science Diploma • AI & Web Dev</div>
+              </div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn" href="mailto:wadhwaharsh06@gmail.com">Email Me</a>
+              <a class="btn" href="#projects">See Projects</a>
+            </div>
+            <div style="margin-top:12px;color:var(--muted);font-size:0.9rem">Phone: <a href="tel:+916280747378">6280747378</a></div>
+          </div>
+
+          <div class="card fade-in" style="display:flex;flex-direction:column;justify-content:space-between;margin:auto" id="highlights">
+            <div>
+              <div style="font-weight:800;font-size:1.05rem">Selected Projects</div>
+              <ul style="text-align:left;margin-left:18px;margin-top:12px;color:var(--muted)">
+                <li><strong>Jarvis AI</strong><br><small>Python + Arduino • Voice assistant</small></li>
+                <li style="margin-top:8px"><strong>Dynamic Form Generator</strong><br><small>PHP • Validation & Submission</small></li>
+                <li style="margin-top:8px"><strong>Event Management Website</strong><br><small>HTML • CSS • JavaScript</small></li>
+              </ul>
+            </div>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+              <a class="btn" href="#certs">Certifications</a>
+              <a class="btn" href="#contact">Contact</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="card">
+        <p style="margin:0;color:var(--muted)">I am currently pursuing a Diploma in Computer Science at Lovely Professional University. My interests include building AI-driven assistants, web applications, and learning security practices. I enjoy solving real problems by integrating software with hardware and improving systems to be reliable and secure.</p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="projects">
+        <!-- Jarvis AI -->
+        <article class="card" id="card-jarvis">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:800">Jarvis AI — Voice Controlled Smart Assistant</div>
+              <div style="color:var(--muted);margin-top:6px;font-size:0.95rem">Jan 2025 - May 2025</div>
+            </div>
+            <div><span class="badge">Python • Arduino</span></div>
+          </div>
+          <p style="color:var(--muted);margin-top:12px">Built a voice assistant using Python for speech recognition and natural language handling. Integrated with Arduino via serial communication to control LEDs and other peripherals. Implemented multithreading to handle listening and response generation without blocking.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="openModal('jarvis')">Read details</button>
+            <a class="btn" href="#contact">Discuss</a>
+          </div>
+        </article>
+
+        <!-- Dynamic Form Generator -->
+        <article class="card" id="card-forms">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:800">Dynamic Form Generator</div>
+              <div style="color:var(--muted);margin-top:6px;font-size:0.95rem">Aug 2025 - Sep 2025</div>
+            </div>
+            <div><span class="badge">PHP • MySQL</span></div>
+          </div>
+          <p style="color:var(--muted);margin-top:12px">Created a PHP-based system that generates forms dynamically based on JSON field definitions, validates input on server-side, sanitizes data, and stores submissions into MySQL. Designed for easy reuse across projects that need quick data collection.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="openModal('forms')">Read details</button>
+            <a class="btn" href="#contact">Discuss</a>
+          </div>
+        </article>
+
+        <!-- Event Management Website -->
+        <article class="card" id="card-event">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <div>
+              <div style="font-weight:800">Event Management Website</div>
+              <div style="color:var(--muted);margin-top:6px;font-size:0.95rem">Sep 2025 - Oct 2025</div>
+            </div>
+            <div><span class="badge">HTML • CSS • JS</span></div>
+          </div>
+          <p style="color:var(--muted);margin-top:12px">Responsive website for event listings, schedules, and user registration. Implemented client-side validation, mobile-first layout and accessible forms. Ideal for college events and small organizations.</p>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" onclick="openModal('event')">Read details</button>
+            <a class="btn" href="#contact">Discuss</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="card">
+        <div class="skills">
+          <div class="skill">Python</div>
+          <div class="skill">HTML</div>
+          <div class="skill">CSS</div>
+          <div class="skill">JavaScript</div>
+          <div class="skill">PHP</div>
+          <div class="skill">MySQL</div>
+          <div class="skill">Bootstrap</div>
+          <div class="skill">Git / GitHub</div>
+          <div class="skill">MS-Excel</div>
+          <div class="skill">Arduino</div>
+          <div class="skill">Multithreading</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certs" class="section">
+      <h2>Certifications</h2>
+      <div class="card cert-list">
+        <div><strong>Deloitte Australia — Data Analytics Job Simulation (Forage)</strong><br><small style="color:var(--muted)">Data analysis workflow & problem solving</small></div>
+        <div><strong>AWS — Cloud Computing (Forage)</strong><br><small style="color:var(--muted)">Cloud fundamentals like S3, EC2</small></div>
+        <div><strong>Web Development in Python — Webdox</strong><br><small style="color:var(--muted)">Full-stack web basics</small></div>
+        <div><strong>MS-CIT — Maharashtra State Certificate</strong><br><small style="color:var(--muted)">IT fundamentals</small></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="grid-2">
+        <div class="card">
+          <form id="contactForm" onsubmit="handleContact(event)">
+            <label style="display:block;margin-bottom:8px">Name</label>
+            <input id="name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb;margin-bottom:10px">
+            <label style="display:block;margin-bottom:8px">Email</label>
+            <input id="email" type="email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb;margin-bottom:10px">
+            <label style="display:block;margin-bottom:8px">Message</label>
+            <textarea id="message" rows="5" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefb;margin-bottom:10px"></textarea>
+            <button type="submit" class="btn">Send Message</button>
+            <p id="formNote" style="color:var(--muted);margin-top:8px;font-size:0.9rem">Or email me directly at <a href="mailto:wadhwaharsh06@gmail.com">wadhwaharsh06@gmail.com</a></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0">Details</h3>
+          <p style="color:var(--muted);margin-top:8px">Lovely Professional University — Diploma in Computer Science (2023 - 2026)<br>Location: Jalandhar, Punjab</p>
+          <div style="margin-top:12px">
+            <div style="font-weight:700">Phone</div>
+            <div style="color:var(--muted);margin-top:6px"><a href="tel:+916280747378">6280747378</a></div>
+          </div>
+          <div style="margin-top:12px">
+            <div style="font-weight:700">Email</div>
+            <div style="color:var(--muted);margin-top:6px"><a href="mailto:wadhwaharsh06@gmail.com">wadhwaharsh06@gmail.com</a></div>
+          </div>
+          <div style="margin-top:12px">
+            <div style="font-weight:700">Resume</div>
+            <div style="color:var(--muted);margin-top:6px"><a href="#">Download (PDF)</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <div>&copy; 2025 Harshit Wadhwa — Portfolio Website</div>
+      <div style="color:var(--muted);margin-top:8px">Email: <a href="mailto:wadhwaharsh06@gmail.com">wadhwaharsh06@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <button class="close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Typing effect for hero name
+    const typingTarget = document.getElementById('typing');
+    const text = 'Harshit — Web Developer | Future Cyber Security Engineer';
+    let idx = 0;
+    function type(){
+      if(idx < text.length){
+        typingTarget.textContent += text[idx++];
+        setTimeout(type, 50);
+      } else {
+        // blink cursor stop after typing
+        typingTarget.style.borderRight = '2px solid transparent';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', ()=>{
+      setTimeout(type, 300);
+      // reveal fade-in elements
+      document.querySelectorAll('.fade-in').forEach(el=> setTimeout(()=> el.classList.add('show'), 600));
+
+      // scroll reveal for project cards
+      const cards = document.querySelectorAll('.card');
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('reveal');
+        });
+      },{threshold:0.15});
+      cards.forEach(c=>obs.observe(c));
+    });
+
+    function openModal(key){
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modalContent');
+      let html = '';
+      if(key === 'jarvis'){
+        html = `
+          <h2>Jarvis AI — Technical Details</h2>
+          <p><strong>Stack:</strong> Python, SpeechRecognition, pyttsx3, Serial (pySerial), Arduino (C++)</p>
+          <p><strong>Highlights:</strong></p>
+          <ul>
+            <li>Real-time voice input processing with a separate listener thread.</li>
+            <li>Serial communication with Arduino for hardware control (LEDs, relays).</li>
+            <li>Used APIs for web search and handled response parsing to give concise voice answers.</li>
+            <li>Error handling and reconnection logic for Arduino serial ports.</li>
+          </ul>
+          <p>Ask me about the exact code structure or modules and I can walk you through the repository.</p>
+        `;
+      } else if(key === 'forms'){
+        html = `
+          <h2>Dynamic Form Generator — Technical Details</h2>
+          <p><strong>Stack:</strong> PHP, MySQL, HTML5 validation</p>
+          <p><strong>Highlights:</strong></p>
+          <ul>
+            <li>Form schema stored in JSON to generate fields dynamically on the server.</li>
+            <li>Server-side validation & sanitization to prevent XSS and SQL-injection.</li>
+            <li>Pluggable field types and CSV export for submissions.</li>
+          </ul>
+        `;
+      } else if(key === 'event'){
+        html = `
+          <h2>Event Management Website — Technical Details</h2>
+          <p><strong>Stack:</strong> HTML, CSS, JavaScript</p>
+          <p><strong>Highlights:</strong></p>
+          <ul>
+            <li>Mobile-first, responsive layout with accessible forms.</li>
+            <li>Client-side logic for event filtering, search and registration flow.</li>
+            <li>Prepared to integrate with a backend for user authentication & DB storage.</li>
+          </ul>
+        `;
+      }
+      content.innerHTML = html;
+      modal.style.display = 'flex';
+    }
+    function closeModal(){document.getElementById('modal').style.display='none'}
+
+    // Simple contact form handler (no backend) — creates mailto link
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent('Portfolio Contact from ' + name);
+      const body = encodeURIComponent(`Name: ${name}%0AEmail: ${email}%0A%0A${message}`);
+      window.location.href = `mailto:wadhwaharsh06@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // Close modal on outside click
+    document.getElementById('modal').addEventListener('click', function(e){
+      if(e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>
